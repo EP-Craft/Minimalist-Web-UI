@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            max-height: 90%;
+            background-color: #f0f0f0;
+            border-radius: 40px 40px 0 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            overflow-y: scroll;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            animation: slideUp 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(101%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+            z-index: -1;
+            animation: fadeIn 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                background-color: rgba(0, 0, 0, 0);
+            }
+
+            to {
+                background-color: rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 0 20px;
+            font-size: 16px;
+            color: #333;
+            padding-bottom: 20px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .link {
+            color: #007aff;
+            cursor: pointer;
+        }
+
+        .link[data-underline="true"] {
+            text-decoration: underline;
+        }
+
+        .link[data-underline="false"] {
+            text-decoration: none;
+        }
+
+        .container.close {
+            animation: slideDown 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        .overlay.close {
+            animation: fadeOut 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(101%);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                background-color: rgba(0, 0, 0, 0.25);
+            }
+
+            to {
+                background-color: rgba(0, 0, 0, 0);
+            }
+        }
+
+        .link-close {
+            color: #007aff;
+            cursor: pointer;
+        }
+
+        .link-close[data-underline="true"] {
+            text-decoration: underline;
+        }
+
+        .link-close[data-underline="false"] {
+            text-decoration: none;
+        }
+
+        .link-custom {
+            color: #007aff;
+            cursor: pointer;
+        }
+
+        .link-custom[data-underline="true"] {
+            text-decoration: underline;
+        }
+
+        .link-custom[data-underline="false"] {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="title">标题</div>
+        <div class="content">
+            此内容为示例内容<br>认真阅读后可以<span class="link-close" data-underline="false">关闭</span><br>你也可以点击此处<span
+                class="link-custom" data-underline="false" data-action="1">未启用的JS1</span>和<span class="link-custom"
+                data-underline="false" data-action="2">未启用的JS2</span>
+        </div>
+    </div>
+    <script>
+        function handleLink(element, url) {
+            if (element.dataset.newtab === 'true') {
+                window.open(url, '_blank');
+            } else {
+                window.location.href = url;
+            }
+        }
+        var closeOnOverlay = true; // 是否允许点击背景关闭弹窗
+        document.querySelector('.overlay').addEventListener('click', function () {
+            if (closeOnOverlay) {
+                document.querySelector('.container').classList.add('close');
+                document.querySelector('.overlay').classList.add('close');
+            }
+        });
+        document.querySelectorAll('.link-close').forEach(function (element) {
+            element.addEventListener('click', function () {
+                document.querySelector('.container').classList.add('close');
+                document.querySelector('.overlay').classList.add('close');
+            });
+        });
+
+        document.querySelectorAll('.link-custom').forEach(function (element) {
+            element.addEventListener('click', function () {
+                var actionId = element.dataset.action;
+                if (actionId === '1') {
+                    // 自定义JS 1
+                } else if (actionId === '2') {
+                    // 自定义JS 2
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

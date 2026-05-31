@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            max-width: 600px;
+            height: auto;
+            max-height: 90%;
+            background-color: #f0f0f0;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            overflow-y: scroll;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            animation: slideUp 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                top: 150%;
+            }
+
+            to {
+                top: 50%;
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+            z-index: -1;
+            animation: fadeIn 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                background-color: rgba(0, 0, 0, 0);
+            }
+
+            to {
+                background-color: rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 0 20px;
+            font-size: 16px;
+            color: #333;
+            padding-bottom: 20px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .link {
+            color: #007aff;
+            cursor: pointer;
+        }
+
+        .link[data-underline="true"] {
+            text-decoration: underline;
+        }
+
+        .link[data-underline="false"] {
+            text-decoration: none;
+        }
+
+        .container.close {
+            animation: slideDown 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        .overlay.close {
+            animation: fadeOut 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                top: 50%;
+            }
+
+            to {
+                top: 150%;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                background-color: rgba(0, 0, 0, 0.25);
+            }
+
+            to {
+                background-color: rgba(0, 0, 0, 0);
+            }
+        }
+
+        .button-group {
+            display: flex;
+            padding: 0 20px 16px 20px;
+            gap: 12px;
+        }
+
+        .btn-close {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            background-color: #e0e0e0;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .btn-continue {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            background-color: #007aff;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .btn-continue[data-warning="true"] {
+            background-color: #ff3b30;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="title">标题</div>
+        <div class="content">
+            内容内容内容内容内容<br>内容内容内容内容内容<br>内容内容内容内容内容
+        </div>
+        <div class="button-group">
+            <button class="btn-close" onclick="closePanel()">取消</button>
+            <button class="btn-continue" data-warning="false" onclick="handleContinue(this)">确认</button>
+        </div>
+    </div>
+    <script>
+        function handleLink(element, url) {
+            if (element.dataset.newtab === 'true') {
+                window.open(url, '_blank');
+            } else {
+                window.location.href = url;
+            }
+        }
+        var closeOnOverlay = true; // 是否允许点击背景关闭弹窗
+        document.querySelector('.overlay').addEventListener('click', function () {
+            if (closeOnOverlay) {
+                document.querySelector('.container').classList.add('close');
+                document.querySelector('.overlay').classList.add('close');
+            }
+        });
+        function closePanel() {
+            // 取消按钮逻辑待添加
+        }
+
+        function handleContinue(btn) {
+            if (btn.dataset.warning === 'true') {
+                // 警告样式确认按钮逻辑
+            } else {
+                // 普通确认按钮逻辑
+            }
+        }
+    </script>
+</body>
+
+</html>
